@@ -1,0 +1,2 @@
+method,frank_theta_predicted,se,ci_lower_90pct,ci_upper_90pct,n_attributes,copula_family
+Robust Regression - Frank Copula,-0.894359014658716,3.2818333359517964,-6.29297485229942,4.504256822981989,28,"Frank (symmetric, no tail dependence)"

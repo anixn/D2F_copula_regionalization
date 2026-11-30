@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# Data — licensed and/or above GitHub's file-size limits
+# ---------------------------------------------------------------------------
+# HYSETS and CARAVAN data are distributed under their own licences and must be
+# obtained from the original providers. They are not redistributed here.
+# `hysets_basin_shapes.shp` alone is ~102 MB, above GitHub's 100 MB hard limit.
+01_data/
+!01_data/README.md
+
+# ---------------------------------------------------------------------------
+# Archived rejected submission and raw review material
+# ---------------------------------------------------------------------------
+# Contains the rejected manuscript, the reviewer PDF, and pre-repair data.
+07_archive/
+
+# ---------------------------------------------------------------------------
+# Copyrighted literature
+# ---------------------------------------------------------------------------
+# Third-party PDFs must not be redistributed. Cite the DOIs instead.
+06_references/literature/*.pdf
+
+# ---------------------------------------------------------------------------
+# Confidential peer-review correspondence and unpublished manuscripts
+# ---------------------------------------------------------------------------
+# Editor/reviewer comments are confidential until the journal makes them
+# public. The manuscript is unpublished. Remove these lines only if the
+# repository is private.
+05_documents/wrr_decision_letter.md
+05_documents/wrr_review_report.md
+05_documents/wrr_review_report.docx
+05_documents/d2f_copula_manuscript.docx
+05_documents/supplementary_d2f_copula_manuscript.docx
+
+# ---------------------------------------------------------------------------
+# Regenerable raw API caches (~81 MB)
+# ---------------------------------------------------------------------------
+03_results/prior-art/raw/
+
+# ---------------------------------------------------------------------------
+# Large single figures (kept out to keep clones fast; regenerate from scripts)
+# ---------------------------------------------------------------------------
+*.svg
+
+# ---------------------------------------------------------------------------
+# R
+# ---------------------------------------------------------------------------
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Renviron
+renv/library/
+renv/staging/
+renv/python/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Local scratch
+# ---------------------------------------------------------------------------
+*.log
+*.tmp
+~$*

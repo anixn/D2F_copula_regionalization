@@ -1,0 +1,2 @@
+method,frank_theta_predicted,se,ci_lower_90pct,ci_upper_90pct,k_neighbors,alpha,copula_family
+Optimized Hybrid k-NN - Frank Copula (FIXED),-2.157072042609725,0.817454709315051,-3.501785039432984,-0.812359045786466,19,0.1,"Frank (symmetric dependence, no tail dependence)"

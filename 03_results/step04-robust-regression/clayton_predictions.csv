@@ -1,0 +1,2 @@
+method,clayton_theta_predicted,lambda_L_predicted,se,ci_lower_90pct,ci_upper_90pct,lambda_L_ci_lower_90pct,lambda_L_ci_upper_90pct,n_attributes,copula_family
+Robust Regression - Clayton Copula,1.31532646410832,0.5903868412317341,0.1735206867328201,1.029884934432831,1.600767993783809,0.6485545606539211,0.5101586031193361,28,Clayton (lower tail dependence)

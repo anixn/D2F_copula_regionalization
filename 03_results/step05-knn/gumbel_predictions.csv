@@ -1,0 +1,2 @@
+method,gumbel_theta_predicted,se,ci_lower_90pct,ci_upper_90pct,k_neighbors,alpha,copula_family
+Optimized Hybrid k-NN - Gumbel Copula (FIXED),1.6101338451122709,0.10628251933529136,1.4352991008057165,1.7849685894188252,10,0.1,Gumbel (upper tail dependence)

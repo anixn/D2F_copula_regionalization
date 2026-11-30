@@ -1,0 +1,85 @@
+﻿timestamp_utc,database,category,query,sort,total_hits,retrieved,status
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought to flood""",relevance,223.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought to flood""",citations,223.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-to-flood""",relevance,223.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-to-flood""",citations,223.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought flood transition""",relevance,22.0,22,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought flood transition""",citations,22.0,22,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-flood transition""",relevance,22.0,22,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-flood transition""",citations,22.0,22,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-flood abrupt alternation""",relevance,193.0,193,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought-flood abrupt alternation""",citations,193.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought flood abrupt alternation""",relevance,193.0,193,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought flood abrupt alternation""",citations,193.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""dry-wet transition""",relevance,145.0,145,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""dry-wet transition""",citations,145.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""dry-wet abrupt alternation""",relevance,37.0,37,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""dry-wet abrupt alternation""",citations,37.0,37,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""flood after drought""",relevance,8.0,8,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""flood after drought""",citations,8.0,8,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought to flood transition""",relevance,15.0,15,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought to flood transition""",citations,15.0,15,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""successive drought"" AND ""flood""",relevance,28.0,28,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""successive drought"" AND ""flood""",citations,28.0,28,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""consecutive drought"" AND ""flood""",relevance,47.0,47,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""consecutive drought"" AND ""flood""",citations,47.0,47,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""compound drought"" AND ""flood""",relevance,64.0,64,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""compound drought"" AND ""flood""",citations,64.0,64,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought"" AND ""flood"" AND ""transition probability""",relevance,24.0,24,ok
+2026-11-30T02:58:09+00:00,OpenAlex,D2F,"""drought"" AND ""flood"" AND ""transition probability""",citations,24.0,24,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""drought"" AND ""flood""",relevance,181.0,181,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""drought"" AND ""flood""",citations,181.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""streamflow"" AND ""drought""",relevance,144.0,144,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""streamflow"" AND ""drought""",citations,144.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""ungauged""",relevance,59.0,59,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""ungauged""",citations,59.0,59,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""regionalization""",relevance,1034.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""regionalization""",citations,1034.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula-based"" AND ""regionalization""",relevance,256.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula-based"" AND ""regionalization""",citations,256.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""parameter regionalization""",relevance,3.0,3,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""parameter regionalization""",citations,3.0,3,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""joint probability"" AND ""drought""",relevance,223.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""joint probability"" AND ""drought""",citations,223.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""bivariate"" AND ""flood""",relevance,389.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,COPULA,"""copula"" AND ""bivariate"" AND ""flood""",citations,389.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""prediction in ungauged basins""",relevance,329.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""prediction in ungauged basins""",citations,329.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""ungauged"" AND ""machine learning"" AND ""streamflow""",relevance,148.0,148,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""ungauged"" AND ""machine learning"" AND ""streamflow""",citations,148.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""ungauged"" AND ""probabilistic"" AND ""flood""",relevance,114.0,114,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""ungauged"" AND ""probabilistic"" AND ""flood""",citations,114.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""regionalization"" AND ""catchment attributes""",relevance,235.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""regionalization"" AND ""catchment attributes""",citations,235.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""hydrological similarity"" AND ""ungauged""",relevance,90.0,90,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""hydrological similarity"" AND ""ungauged""",citations,90.0,90,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""donor basin"" AND ""ungauged""",relevance,41.0,41,ok
+2026-11-30T02:58:09+00:00,OpenAlex,PUB,"""donor basin"" AND ""ungauged""",citations,41.0,41,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought early warning""",relevance,880.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought early warning""",citations,880.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought forecasting"" AND ""machine learning""",relevance,287.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought forecasting"" AND ""machine learning""",citations,287.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought indicator"" AND ""streamflow""",relevance,113.0,113,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""drought indicator"" AND ""streamflow""",citations,113.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""SPI"" AND ""SPEI"" AND ""streamflow drought""",relevance,55.0,55,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""SPI"" AND ""SPEI"" AND ""streamflow drought""",citations,55.0,55,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""soil moisture"" AND ""drought"" AND ""early warning""",relevance,792.0,200,ok
+2026-11-30T02:58:09+00:00,OpenAlex,EWS,"""soil moisture"" AND ""drought"" AND ""early warning""",citations,792.0,100,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""spatial cross-validation"" AND ""hydrology""",relevance,20.0,20,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""spatial cross-validation"" AND ""hydrology""",citations,20.0,20,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""leave-one-out"" AND ""ungauged"" AND ""catchment""",relevance,77.0,77,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""leave-one-out"" AND ""ungauged"" AND ""catchment""",citations,77.0,77,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""model transferability"" AND ""catchment""",relevance,91.0,91,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""model transferability"" AND ""catchment""",citations,91.0,91,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""data leakage"" AND ""hydrology""",relevance,3.0,3,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""data leakage"" AND ""hydrology""",citations,3.0,3,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""proper scoring rule"" AND ""hydrology""",relevance,5.0,5,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""proper scoring rule"" AND ""hydrology""",citations,5.0,5,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""CRPS"" AND ""hydrological ensemble""",relevance,10.0,10,ok
+2026-11-30T02:58:09+00:00,OpenAlex,VALID,"""CRPS"" AND ""hydrological ensemble""",citations,10.0,10,ok
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""Caravan"" AND ""catchment"" AND ""streamflow""",relevance,56.0,56,ok
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""Caravan"" AND ""catchment"" AND ""streamflow""",citations,56.0,56,ok
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""HYSETS""",relevance,22.0,22,ok
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""HYSETS""",citations,,0,"error: OpenAlex failed for query: ""HYSETS"""
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""CAMELS"" AND ""catchment attributes""",relevance,,0,"error: OpenAlex failed for query: ""CAMELS"" AND ""catchment attributes"""
+2026-11-30T02:58:09+00:00,OpenAlex,DATA,"""CAMELS"" AND ""catchment attributes""",citations,,0,"error: OpenAlex failed for query: ""CAMELS"" AND ""catchment attributes"""

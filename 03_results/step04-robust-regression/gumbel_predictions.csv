@@ -1,0 +1,2 @@
+method,gumbel_theta_predicted,se,ci_lower_90pct,ci_upper_90pct,n_attributes,copula_family
+Robust Regression - Gumbel Copula,1.6449568410970712,0.16514135754442155,1.3732993079364977,1.9166143742576447,28,Gumbel (upper tail dependence)

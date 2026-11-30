@@ -1,0 +1,2 @@
+method,clayton_theta_predicted,lower_tail_dependence_lambda_L,se,ci_lower_90pct,ci_upper_90pct,k_neighbors,alpha,copula_family
+Optimized Hybrid k-NN - Clayton Copula (FIXED),1.3312202008649239,0.594113088152407,0.328739505660893,0.7904437140527549,1.8719966876770928,17,0.30000000000000004,Clayton (lower tail dependence for drought analysis)
