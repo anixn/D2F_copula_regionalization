@@ -131,6 +131,7 @@ python 00_project-info/standards/update_dashboard.py --root .
 | Current manuscript and supplement | `05_documents/` | Latest submitted versions promoted; revision required |
 | WRR decision and review brief | `05_documents/wrr_decision_letter.md`; `05_documents/wrr_review_report.md` | Reviewer concerns summarized |
 | Prior-art search and novelty assessment | `05_documents/prior_art_search.md`; `05_documents/prior_art_search.docx` | 42-query OpenAlex search, 3,581 unique records, 42 DOI-verified references |
+| Scopus/WoS replay playbook | `05_documents/scopus_wos_query_playbook.md` | Ready-to-paste `TITLE-ABS-KEY` and `TS=` strings; results log template |
 | Dashboard | `index.html` | Generated from project records; links and counts verified |
 | Bibliography and literature | `06_references/` | Machine-specific bibliography paths removed |
 | Superseded submission and conceptual material | `07_archive/` | Retained for audit; not current evidence |

@@ -872,12 +872,14 @@ The de-duplicated record set is in `03_results/prior-art/prior_art_records.csv`;
 
 ### Scopus / Web of Science replay
 
+The ready-to-paste strings are in `05_documents/scopus_wos_query_playbook.md`, with the same 42 queries in `03_results/prior-art/scopus_wos_queries.csv`.
+
 Use the same strings with:
 
 - **Scopus:** `TITLE-ABS-KEY(<query>)`, document type `ar` OR `re`, language `English`, date `2000-2026`.
 - **Web of Science:** `TS=(<query>)`, document type `Article` OR `Review`, language `English`, date `2000-2026`.
 
-Record the exact date, result count, and export format. Add the counts to the paper's search table if a “first” claim is made.
+Drop exports into `03_results/prior-art/scopus/` and `03_results/prior-art/wos/`, then run `python 02_scripts/19_merge_scopus_wos.py` to report overlap with the OpenAlex set and any records that are new. Record the exact date, result count, and export format. Add the counts to the paper's search table if a “first” claim is made.
 
 ---
 
@@ -889,6 +891,8 @@ Record the exact date, result count, and export format. Add the counts to the pa
 | `02_scripts/15_build_reference_shortlist.py` | Verifies curated DOIs with Crossref (caches resolved rows) |
 | `02_scripts/16_render_reference_table.py` | Renders Appendix A from the verified CSV |
 | `02_scripts/17_finalize_prior_art_docx.py` | Landscape layout, table styling, TOC refresh |
+| `02_scripts/18_build_scopus_wos_playbook.py` | Builds the Scopus/WoS replay playbook from the query log |
+| `02_scripts/19_merge_scopus_wos.py` | Reconciles subscription-database exports with the OpenAlex set |
 | `03_results/prior-art/search_log.csv` | Full query log |
 | `03_results/prior-art/prior_art_records.csv` | 3,581 de-duplicated records |
 | `03_results/prior-art/prior_art_core.csv` | 1,850 title/abstract-screened records |
