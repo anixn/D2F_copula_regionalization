@@ -7,6 +7,8 @@
 **Verification:** Crossref DOI metadata  
 **Status:** Structured prior-art search, not a PRISMA systematic review
 
+> **2026-11-30 subscription and design update:** Direct Scopus and Web of Science access subsequently succeeded through the institutional IP session. The subscription search confirms the verdict below and adds major constraints: Ding et al. (2026) on antecedent drought development and subsequent extreme precipitation; Gu et al. (2026) on meteorological-to-hydrological D2F propagation in 1,034 catchments; Yu et al. (2026) on vine-copula dry–wet indexing plus XGBoost early warning; and Yan et al. (2025) / Fu et al. (2026) on rarity-based and nonstationary copula D2F analysis. See `05_documents/prior_art_scopus_wos_validation.md` for exact counts and `05_documents/wrr_revision_design.md` for the authoritative three-objective protocol, data contract, causal rolling-origin validation, and co-primary metrics. Statements in this older memo about unavailable Scopus/WoS access, provisional target choices, and diagnostic “upper bounds” are superseded.
+
 ---
 
 ## 0. Executive verdict
@@ -15,7 +17,7 @@ The copula is not the novelty. Copula-based dependence modelling, copula-based d
 
 The remaining white space is narrower and more demanding:
 
-> **No study found here combines (i) target-available prediction, (ii) D2F occurrence and timing in the same framework, (iii) pseudo-ungauged spatial transfer, (iv) event-level probabilistic validation, and (v) an explicit audit of target leakage.**
+> **No study found here tests whether retrospective D2F dependence adds target-available, out-of-sample probabilistic forecast skill for hydrological flood onset in pseudo-ungauged catchments beyond antecedent drought development and catchment attributes, using nested spatial validation, event-level proper scores, a target-leakage audit, and external cross-dataset validation.**
 
 That combination — not the copula — is the defensible contribution. It also directly answers the WRR rejection.
 
@@ -43,14 +45,9 @@ Three consequences follow:
 
 ### 2.1 Databases and access
 
-Scopus and Web of Science were opened in the in-app browser on 2026-11-30. Both redirected to institutional login pages:
+The initial OpenAlex run was later supplemented by direct Scopus and Web of Science searches on 2026-11-30. Institutional IP access worked: Scopus was available directly and Web of Science identified Pandit Deendayal Petroleum University. Eighteen broad queries and five surgical novelty queries were run in both databases. Exact strings, counts, and audit-safe record tables are in `03_results/prior-art/subscription_*.csv`; the synthesis is in `05_documents/prior_art_scopus_wos_validation.md`.
 
-- Scopus: `id.elsevier.com` single sign-on; no institutional session available.
-- Web of Science: `access.clarivate.com`; institutional sign-in required.
-
-No subscription session was available in this environment, so exact Scopus/WoS result counts could not be retrieved. The query strings are recorded below and in `03_results/prior-art/search_log.csv` so they can be replayed after institutional login.
-
-To avoid stopping the analysis, the search was executed in **OpenAlex**, which indexes Crossref, PubMed, arXiv, and other sources, and covers the relevant hydrology and water-resources journals. Crossref was used to verify DOI metadata for the curated shortlist.
+OpenAlex remains useful for open metadata and citation context. Crossref was used to verify DOI metadata for the curated shortlist.
 
 ### 2.2 Query design
 
@@ -114,7 +111,7 @@ This is deliberately broad. It produces a large candidate pool, which was then r
 
 ### 2.5 Limitations
 
-1. **No Scopus/WoS counts.** The user can sign in to the open browser tabs and replay the queries; the query log is ready.
+1. **Subscription coverage is now documented, but not exhaustive.** Scopus/WoS counts are available in the companion memo; CNKI, Google Scholar, and separate Scopus preprint searches remain outstanding.
 2. **OpenAlex coverage bias.** Strong for English/DOI-indexed journals; weaker for Chinese-language journals, conference proceedings, books, and some regional DFAA literature.
 3. **Title/abstract screening only.** No full-text systematic extraction.
 4. **Citation lag.** 2026 papers are under-cited; the recency signal is more informative than citation counts for that year.
@@ -213,6 +210,11 @@ This is the most important table in the document. It separates “related” fro
 | **Götte & Brunner (2024, WRR)** | Characterizes D2F transition lengths and drivers in natural and regulated catchments | CONUS, 1970–2022, daily streamflow | Descriptive/spatial analysis; driver attribution | No prediction, no ungauged transfer, no copula, no probabilistic forecast |
 | **Anderson et al. (2025, HESS)** | Tests how event definitions change D2F detection | 8 impact-documented catchments | Method comparison against known events | A definition/method paper, not a prediction framework |
 | **Anderson et al. (2026, ERL)** | Conditional probability of large streamflow swings by severity, duration, season | 4,299 European catchments | Conditional probability curves; spatial patterns | Closest conceptual competitor on “transition probability,” but no ungauged regionalization, no copula, no operational 7/14/21-day forecast |
+| **Ding et al. (2026, Nature Communications)** | Antecedent drought development predicts subsequent extreme precipitation | Global; 26 SREX regions | Predictive-information/attribution analysis | Predictor is already known to matter, but target is precipitation rather than hydrological flood onset; no ungauged transfer |
+| **Gu et al. (2026, JHRS)** | Meteorological-to-hydrological D2F propagation, delay, and attenuation | 1,034 near-natural catchments | Event matching and attribute associations | Closest catchment-scale competitor, but no issue-time probabilistic forecast or held-out catchment validation |
+| **Yu et al. (2026, JHRS)** | Vine-copula dry–wet index plus XGBoost-SHAP early warning | Five stations in Huzhou | Reported classification accuracy | Copula + early warning is already published; no pseudo-ungauged transfer, calibration, or proper scores |
+| **Yan et al. (2025, Water Research)** | Rarity-based DFAA identification with reverse distributions/copulas | Anhui; 123 years | Method comparison and characterization | Advanced definition/rarity method, not forecasting |
+| **Fu et al. (2026, JHRS)** | Nonstationary GAMLSS–copula DFAA risk and return periods | Pearl River Basin | Stationary/nonstationary risk comparison | Retrospective risk analysis, not forecast validation |
 | **Matanó et al. (2024, ERL)** | Global occurrence and severity/timing of compound and consecutive drought–flood events | 8,255 catchments globally | Descriptive statistics | Characterization only; no prediction or regionalization |
 | **Muñoz-Castro et al. (2026, HESS)** | Tests how well conceptual hydrological models simulate D2F transitions | 63 catchments, Chile/Switzerland | KGE vs transition detection | Model simulation skill, not statistical ungauged prediction |
 | **Liu et al. (2022, J. Hydrol.)** | Probabilistic framework for sequential drought–fluvial identification, probability estimation, and prediction | Framework paper; indexed as a sequential probability approach | Probability estimation/prediction | The indexed record does not indicate a large-sample ungauged regionalization with event-level spatial validation; cite it as the closest probabilistic precursor |

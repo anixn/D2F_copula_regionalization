@@ -1,0 +1,229 @@
+{
+  "provenance": [
+    {
+      "item": "source_root",
+      "value": "D:\\Datasets\\Caravan_2025"
+    },
+    {
+      "item": "timeseries_directory",
+      "value": "D:\\Datasets\\Caravan_2025\\timeseries\\hysets"
+    },
+    {
+      "item": "attributes_directory",
+      "value": "D:\\Datasets\\Caravan_2025\\attributes\\hysets"
+    },
+    {
+      "item": "shapefiles_directory",
+      "value": "D:\\Datasets\\Caravan_2025\\shapefiles\\hysets"
+    },
+    {
+      "item": "code_directory",
+      "value": "D:\\Datasets\\Caravan_2025\\code"
+    },
+    {
+      "item": "code_license_first_line",
+      "value": "BSD 3-Clause License"
+    },
+    {
+      "item": "code_license_copyright",
+      "value": "Copyright (c) 2022, Frederik Kratzert"
+    },
+    {
+      "item": "caravan_release_reference",
+      "value": "The Caravan dataset that was released together with the [paper](https://www.nature.com/articles/s41597-023-01975-w) and can be found [here](https://doi.org/10.5281/zenodo.7944025). The generated output is already in a folder structure that can be easily integrated into the existing dataset. Additionally, every data that is contributed contains a separate license/info file, attributing your contribution to this project and explaining the source of license specification of this addition. Follow [this guide](https://github.com/kratzert/Caravan/wiki/Sharing-New-Data) for more information on how to share your data with the community. The Caravan dataset (and the corresponding manuscript) are currently under revisions. If you use the Caravan dataset in your research/work, the recommended citation is: Additionally, we would highly appreciated if you also cite the corresponding manuscripts of the source datasets. For details on the references, see the information included in the licenses folder of the [Caravan dataset](https://doi.org/10.5281/zenodo.7944025)"
+    },
+    {
+      "item": "audit_time",
+      "value": "2026-11-30 16:08:25 IST"
+    },
+    {
+      "item": "r_version",
+      "value": "4.5.1"
+    },
+    {
+      "item": "data_table_version",
+      "value": "1.18.6.1"
+    },
+    {
+      "item": "sf_version",
+      "value": "1.0.21"
+    },
+    {
+      "item": "scope_note",
+      "value": "The code licence does not establish data redistribution rights; source-data licence/info files were not found in the inspected tree."
+    }
+  ],
+  "summary_metrics": [
+    {
+      "metric": "hysets_timeseries_files",
+      "value": "12162"
+    },
+    {
+      "metric": "hysets_timeseries_bytes",
+      "value": "72619086033"
+    },
+    {
+      "metric": "hysets_timeseries_coverage_manifest",
+      "value": "03_results/data-audit/hysets_timeseries_checksums.csv"
+    },
+    {
+      "metric": "distinct_timeseries_schemas",
+      "value": "1"
+    },
+    {
+      "metric": "timeseries_columns",
+      "value": "41"
+    },
+    {
+      "metric": "hysets_with_1981_2016_complete_streamflow",
+      "value": "1757"
+    },
+    {
+      "metric": "hysets_with_1981_2016_q_completeness_ge_90pct",
+      "value": "2430"
+    },
+    {
+      "metric": "hysets_with_1981_2016_all_core_forcing_complete",
+      "value": "1757"
+    },
+    {
+      "metric": "hysets_caravan_attribute_rows",
+      "value": "12162"
+    },
+    {
+      "metric": "hysets_hydroatlas_attribute_rows",
+      "value": "12162"
+    },
+    {
+      "metric": "hysets_hydroatlas_columns",
+      "value": "197"
+    },
+    {
+      "metric": "hysets_combined_attribute_columns",
+      "value": "216"
+    },
+    {
+      "metric": "hysets_other_attribute_rows",
+      "value": "12162"
+    },
+    {
+      "metric": "shapefile_features",
+      "value": "12162"
+    },
+    {
+      "metric": "shapefile_matched_timeseries_ids",
+      "value": "12162"
+    },
+    {
+      "metric": "shapefile_prj_present",
+      "value": "FALSE"
+    },
+    {
+      "metric": "hysets_camels_exact_numeric_id_overlap",
+      "value": "641"
+    },
+    {
+      "metric": "hysets_camels_exact_coordinate_overlap",
+      "value": "1"
+    },
+    {
+      "metric": "hysets_camels_union_overlap",
+      "value": "642"
+    },
+    {
+      "metric": "hysets_regulation_attribute_columns",
+      "value": "0"
+    },
+    {
+      "metric": "hysets_runoff_derived_attribute_candidates",
+      "value": "1"
+    },
+    {
+      "metric": "hysets_timeseries_schema_mismatches",
+      "value": "0"
+    },
+    {
+      "metric": "external_camels_remaining_after_exact_id_overlap",
+      "value": "30"
+    },
+    {
+      "metric": "external_camels_remaining_after_exact_id_and_coordinate_overlap",
+      "value": "30"
+    }
+  ],
+  "hysets_shapefile_audit": [
+    {
+      "features": 12162,
+      "id_field": "gauge_id",
+      "duplicate_ids": 0,
+      "matched_timeseries_ids": 12162,
+      "prj_present": false,
+      "raw_crs": null,
+      "geometry_type": "POLYGON",
+      "invalid_geometries": 0,
+      "empty_geometries": 0
+    }
+  ],
+  "external_source_inventory": [
+    {
+      "source_group": "camels",
+      "timeseries_files": 671,
+      "timeseries_bytes": 4014612154,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 671,
+      "exact_numeric_id_overlap_with_hysets": 641
+    },
+    {
+      "source_group": "camelsaus",
+      "timeseries_files": 221,
+      "timeseries_bytes": 1309183057,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 222,
+      "exact_numeric_id_overlap_with_hysets": 0
+    },
+    {
+      "source_group": "camelsbr",
+      "timeseries_files": 870,
+      "timeseries_bytes": 5203597581,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 870,
+      "exact_numeric_id_overlap_with_hysets": 3
+    },
+    {
+      "source_group": "camelscl",
+      "timeseries_files": 505,
+      "timeseries_bytes": 3014071228,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 505,
+      "exact_numeric_id_overlap_with_hysets": 1
+    },
+    {
+      "source_group": "camelsgb",
+      "timeseries_files": 671,
+      "timeseries_bytes": 3935431793,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 671,
+      "exact_numeric_id_overlap_with_hysets": 4
+    },
+    {
+      "source_group": "lamah",
+      "timeseries_files": 859,
+      "timeseries_bytes": 5116515780,
+      "attribute_files": 3,
+      "shapefile_components": 5,
+      "prj_present": true,
+      "metadata_rows": 859,
+      "exact_numeric_id_overlap_with_hysets": 1
+    }
+  ]
+}

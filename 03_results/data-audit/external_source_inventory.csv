@@ -1,0 +1,7 @@
+source_group,timeseries_files,timeseries_bytes,attribute_files,shapefile_components,prj_present,metadata_rows,exact_numeric_id_overlap_with_hysets
+camels,671,4014612154,3,5,TRUE,671,641
+camelsaus,221,1309183057,3,5,TRUE,222,0
+camelsbr,870,5203597581,3,5,TRUE,870,3
+camelscl,505,3014071228,3,5,TRUE,505,1
+camelsgb,671,3935431793,3,5,TRUE,671,4
+lamah,859,5116515780,3,5,TRUE,859,1

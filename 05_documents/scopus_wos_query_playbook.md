@@ -4,10 +4,14 @@
 databases, so the novelty claim can rest on Scopus and WoS rather than
 OpenAlex alone.
 
-**Status:** Scopus (`id.elsevier.com`) and Web of Science
-(`access.clarivate.com`) both require institutional single sign-on. Neither
-was reachable without a session, so the counts in the main brief are
-OpenAlex counts.
+**Status:** Completed on 2026-11-30 through institutional IP access. Scopus and
+Web of Science Core Collection were searched directly. The 18-query broad set
+and five surgical novelty tests are recorded in
+`03_results/prior-art/subscription_search_log.csv` and
+`subscription_surgical_queries.csv`; the synthesis is in
+`05_documents/prior_art_scopus_wos_validation.md`. The 42-query OpenAlex replay
+strings below remain useful for future updates but are no longer the primary
+evidence.
 
 **Files:** this playbook, `scopus_wos_queries.csv`, and the canonical
 `search_log.csv`.

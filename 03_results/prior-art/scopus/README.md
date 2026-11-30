@@ -1,12 +1,17 @@
-# Scopus exports
+# Scopus prior-art exports
 
-Put Scopus CSV exports here, one file per query, named `<n>_<category>.csv`
-where `<n>` is the query number in `05_documents/scopus_wos_playbook.md`.
+Institutional IP access was used on 2026-11-30. Eighteen broad queries and five
+surgical novelty queries were run through the Scopus document-search interface.
 
-The exports are read by `02_scripts/19_merge_scopus_wos.py`.
+Raw JSON exports contain third-party abstracts and are intentionally **not**
+committed. Audit-safe outputs are stored one level up:
 
-Do not edit files after export. The merge script normalises DOIs and titles
-itself, so raw exports are easier to audit.
+- `subscription_search_log.csv` — broad query strings, counts, and rankings
+- `subscription_surgical_queries.csv` — exact novelty-boundary tests
+- `subscription_records.csv` — de-duplicated bibliographic metadata
+- `subscription_core_records.csv` — broad relevance screen
+- `subscription_new_vs_openalex.csv` — records absent from the earlier OpenAlex set
+- `subscription_key_references.csv` and `subscription_additional_references.csv`
 
-These files are tracked so the search can be audited. If an export contains
-licence-restricted full text or abstracts, do not commit it.
+Re-run `02_scripts/20_analyze_subscription_prior_art.py` only with a local raw
+export directory. Do not commit raw abstracts or licensed full-text content.

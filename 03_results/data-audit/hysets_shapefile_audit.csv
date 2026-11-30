@@ -1,0 +1,2 @@
+features,id_field,duplicate_ids,matched_timeseries_ids,prj_present,raw_crs,geometry_type,invalid_geometries,empty_geometries
+12162,gauge_id,0,12162,FALSE,,POLYGON,0,0

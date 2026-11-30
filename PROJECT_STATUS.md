@@ -1,127 +1,120 @@
 # Project Status
 
-**Last updated:** 2026-11-30 09:05  
-**Subtitle:** Copula-based regionalization of drought-to-flood transitions in HYSETS catchments  
+**Last updated:** 2026-11-30 17:19  
+**Subtitle:** Issue-time prediction and validated transfer of drought-to-flood dependence in pseudo-ungauged catchments  
 **Overall status:** In progress  
-**Current stage:** Validate  
-**Last working session:** 20261129
+**Current stage:** Acquire  
+**Last working session:** 20261130
 
 ## 1. What is this study about?
 
-- **Summary:** The project extracts hydrological drought events and subsequent threshold-defined flood events from daily streamflow, links them into drought-to-flood transition pairs, fits Clayton/Gumbel/Frank copulas, and investigates whether catchment attributes can regionalize copula parameters to ungauged basins.
-- **Research question:** Can the dependence between drought severity and transition duration be transferred from gauged HYSETS catchments to ungauged catchments using robust regression or hybrid attribute–copula k-nearest-neighbor methods?
+- **Project summary:** The project is being revised from retrospective copula-parameter regionalization to a leakage-free test of whether drought-to-flood dependence adds target-available probabilistic information about subsequent hydrological flood onset. The authoritative revision protocol is `05_documents/wrr_revision_design.md`; it defines exactly three objectives, the data contract, model ladder, validation, and acceptance gates. No revised scientific model has yet been fitted.
+- **Research question:** Does retrospective drought-to-flood dependence add calibrated, out-of-sample issue-time prediction skill in pseudo-ungauged catchments beyond catchment attributes, antecedent meteorological state, seasonality, and direct probabilistic baselines, and over what spatial, temporal, and hydroclimatic domain does any added skill transfer?
 
 ## 2. Research objectives
 
-1. Build a traceable workflow from raw streamflow to basin-level D2F pairs and copula parameters.
-2. Compare robust regression and hybrid k-NN for regionalizing Clayton, Gumbel, and Frank copula parameters.
-3. Evaluate spatial transfer with LOCO cross-validation and copula goodness-of-fit.
-4. Revise the manuscript so its claims match the variables, validation design, and evidence actually available.
+1. **Leakage-free prediction problem:** Estimate calibrated issue-time probabilities of flood onset and timing during accessible drought using a response-independent cohort/schedule, pseudo-ungauged predictors, causal donor histories, and explicit censoring.
+2. **Incremental dependence value:** Test whether regionalized D2F dependence improves 30-day Brier and 90-day integrated Brier performance over a matched direct model, and separately quantify target, temporal, spatial-validation, and selection optimism.
+3. **Domain of transfer:** Determine the calibration, uncertainty, and hydroclimatic domain of any dependence-related value under nested spatial-block rolling-origin validation and an untouched non-overlapping external catchment sample.
 
 ## 3. Overall project status
 
 | Stage | Status | Evidence |
 |---|---|---|
-| Research design | In progress | `05_documents/wrr_review_report.md` summarizes rejection and required conceptual revisions |
-| Data acquisition and preparation | In progress | `01_data/processed/step01_q_1688_qdf.RData`; raw data and provenance remain external/incomplete |
-| Analysis and modelling | In progress | Saved Step 4 and Step 5 model objects, diagnostics, and LOOCV tables |
-| Validation and uncertainty | Blocked | Step 6 outputs are partial; Step 2/Step 7 event parameters differ; target-tau availability is unresolved |
-| Figures, tables, and manuscript | In progress | `04_figures/`, `03_results/tables/`, and `05_documents/` contain submission-era products requiring revision |
+| Research design | In progress | `05_documents/wrr_revision_design.md` contains the consolidated three-objective protocol and acceptance gates; approval and executable freeze remain pending |
+| Data acquisition and preparation | In progress | Full source inventory and coverage audit completed; CRS, licences, regulation metadata, and attribute provenance remain open |
+| Analysis and modelling | Blocked | Legacy Step 4/5 outputs use response-selected catchments and target tau; no revised issue-time model has been fitted |
+| Validation and uncertainty | Blocked | Nested spatial-block rolling-origin folds, causal donor histories, censoring-aware scores, and external de-duplication are designed but not implemented |
+| Figures, tables, and manuscript | Blocked | Active WRR manuscript/review files are absent; legacy submission-era products require replacement after revised validation |
 
 | Evidence area | State |
 |---|---|
-| Computational work | Executed as legacy outputs; not independently reproduced during migration |
-| Scientific validation | Not assessed; reviewer concerns remain open |
-| Interpretation and documentation | In progress |
+| Computational work | Legacy outputs only; not independently reproduced and not valid evidence for the revised estimand |
+| Scientific validation | Not assessed; no revised outer-fold or external predictions exist |
+| Interpretation and documentation | In progress; prior-art evidence, proposed protocol, and local source assessment documented |
 
 ## 4. Project metrics
 
 | Metric | Value | Source |
 |---|---|---|
-| Candidate catchments | 1,688 | `03_results/step02-d2f/d2f_results.csv` |
-| Catchments retained by saved Step 2 criteria | 152 (9.0% of candidates) | `03_results/step02-d2f/d2f_suitable.csv` |
-| Selected catchment predictors | 29 | `03_results/step03-attributes/selected_attributes.csv` |
-| Basin-level copula GOF records | 456 | `03_results/step07-gof/copula_gof_all_basins.csv` |
+| Revised research objectives | 3 | `05_documents/wrr_revision_design.md` §3 |
+| Local HYSETS daily files | 12,162 | `D:/Datasets/Caravan_2025/timeseries/hysets/`; not yet an eligible cohort |
+| Revised co-primary metrics | 30-day Brier + 90-day integrated Brier | `05_documents/wrr_revision_design.md` §9 |
+| Revised validation predictions | 0 | No revised issue-time model or outer-fold prediction files exist |
 
 ## 5. Key findings so far
 
-- **[Preliminary]** The saved Step 2 workflow retains 152 of 1,688 candidate catchments. This is a computational selection result, not evidence that the method generalizes to excluded catchments — evidence: `03_results/step02-d2f/d2f_results.csv` and `d2f_suitable.csv`.
-- **[Preliminary]** In the saved Step 7 output, the proportions adequate under both CvM and AD are 89.47% for Frank, 88.16% for Gumbel, and 27.63% for Clayton — evidence: `03_results/step07-gof/copula_gof_summary.csv`. These rates depend on the Step 7 event reconstruction settings.
-- **[Uncertain]** Saved k-NN diagnostics outperform saved robust-regression diagnostics on their respective evaluation sets, but the evaluation is not yet a validated ungauged-basin test because held-out Kendall's tau is used and stage settings differ — evidence: `03_results/step04-robust-regression/`, `03_results/step05-knn/`, and `05_documents/wrr_review_report.md`.
+- **[Prior-art finding]** Copula regionalization and D2F probability/prediction are already published; the defensible contribution is incremental issue-time value, leakage quantification, and validated transfer — evidence: `05_documents/prior_art_scopus_wos_validation.md`.
+- **[Design finding]** The legacy 152-catchment cohort is response-selected and cannot estimate occurrence or pseudo-ungauged performance — evidence: `02_scripts/02_diagnose_d2f.Rmd` and `03_results/step02-d2f/d2f_suitable.csv`.
+- **[Preliminary limitation]** The legacy hybrid k-NN requires held-out target tau, creating target leakage — evidence: `02_scripts/05a_knn_gumbel.Rmd`, `05b_knn_clayton.Rmd`, `05c_knn_frank.Rmd` and `06a_loco_gumbel.Rmd`.
+- **[Data finding]** The completed audit confirms 12,162 HYSETS files, 216 combined attribute columns, and 12,162 matching valid boundary polygons. CAMELS is not a clean external set: 641 station numbers overlap HYSETS and the one coordinate match is the same catchment, leaving 30 CAMELS catchments after exact screening.
+- **[Validation status]** No revised issue-time predictions exist; historical copula GOF rates and parameter errors are not evidence of flood-onset forecast skill.
 
 | Finding | Value | Evidence |
 |---|---|---|
-| Suitable catchments | 152 / 1,688 | `03_results/step02-d2f/d2f_suitable.csv` |
-| Frank adequate by both GOF tests | 136 / 152 (89.47%) | `03_results/step07-gof/copula_gof_summary.csv` |
-| Gumbel adequate by both GOF tests | 134 / 152 (88.16%) | `03_results/step07-gof/copula_gof_summary.csv` |
+| Revised objectives | Exactly 3 | `05_documents/wrr_revision_design.md` §3 |
+| Local HYSETS daily files | 12,162 | `D:/Datasets/Caravan_2025/timeseries/hysets/`; source inventory, not an eligible cohort |
+| Local HYSETS variables | 42 per file | `03_results/data-audit/README.md`; streamflow plus forcing and four soil layers |
+| Legacy response-selected set | 152 / 1,688 | `03_results/step02-d2f/d2f_suitable.csv`; diagnostic only |
 
 ## 6. Current session
 
-**Objective:** Convert the project to the canonical Toolkit 3.0 folder structure, repair internal paths and configuration, inspect the WRR review material, and validate the reorganized project without rerunning the science.
+**Objective:** Inspect the user-identified local Caravan/HYSETS source tree and map it to the revised data requirements.
 
-**Outcome:** Completed
+**Outcome:** Completed for source inventory, coverage, variable QC, boundary, and overlap audits; scientific cohort construction remains pending.
 
 **Work completed:**
 
-- Migrated 145 files into canonical data, script, result, figure, document, reference, and archive folders; 11 toolkit/root files were kept in place.
-- Added `02_scripts/00_config.R` and `02_scripts/run_all.R`.
-- Updated active R/Rmd scripts to use project-relative configuration and canonical output names.
-- Repaired helper/runtime defects in the copula summary, attribute summary, and GOF notebooks, including undefined `counts`, incorrect summarytools calls, mismatched attribute names, and a stray undefined expression.
-- Repaired Stage 1 `catnames` provenance and summary-output path, Stage 2 error-log path, and machine-specific acquisition/bibliography paths.
-- Repaired the saved Step 1 identifier vector and Step 2 full/suitable CSV inconsistency; originals are archived under `07_archive/data-issues/` and actions are recorded in `00_project-info/data_repair_log.csv`.
-- Promoted the latest submitted manuscript and supporting-information DOCX to active working files; older drafts are archived.
-- Renamed figures, tables, manuscripts, literature, and archived submission files to lowercase snake_case.
-- Created `05_documents/wrr_review_report.md` and a DOCX revision brief after reviewing the WRR submission and decision letter.
-- Added `00_project-info/migration_manifest.csv` with old paths, new paths, actions, move-time SHA-256 values, and sizes.
-- Added `00_project-info/integrity_manifest.csv` with current post-cleanup SHA-256 values.
-- Generated and validated `index.html` from the canonical project records.
-- Updated the workspace, README, figure register, status, run summary, and environment record.
+- Inspected `D:/Datasets/Caravan_2025/`, including HYSETS time series, attributes, boundaries, code/metadata, and six non-HYSETS source groups.
+- Confirmed 12,162 HYSETS CSV files with 42 columns each, combining streamflow with precipitation, temperature, PET, SWE, radiation, pressure, wind, dewpoint, and four ERA5-Land soil-moisture layers.
+- Established variable units and local-time processing from the Caravan code and documented them in `03_results/data-audit/README.md` and `05_documents/local_data_assessment.md`.
+- Added read-only audit scripts `02_scripts/21_audit_caravan_sources.R` and `02_scripts/22_check_caravan_variables.R`.
+- Updated the README data inventory, revised-design data table, and current status to use the local source tree rather than the absent historical processed matrix.
+- Created `05_documents/protocol-review/` with a plain-language summary, full protocol, seven Pele flowcharts, and an approval checklist.
+- Added `02_scripts/23_build_pele_flowcharts.py`, which generates the flowchart pages and direct playground links.
 
 **Checks performed:**
 
-- Canonical path and required-file validation passed.
-- Static R parse check passed for all active and archived R/Rmd files, plus the new config and entry point.
-- `12_summarize_copulas.R` and `13_summarize_attributes.R` executed successfully and generated canonical outputs.
-- CSV parse and expected row-count checks passed.
-- `Rscript 02_scripts/run_all.R --from 2 --to 7 --check` completed using saved inputs.
-- Workspace JSON and referenced notebook validation passed.
-- Move-time checksums were verified for all migrated files; the intentional Step 1/Step 2 data repairs are separately archived and logged.
-- No active script contains legacy `01_analysis`, `02_output`, or `03_writeup` paths or machine-specific dataset paths.
-- Markdown table consistency and publication PNG/SVG stem pairing passed.
+- Confirmed the HYSETS source contains 12,162 files and that the final file (`hysets_9011.csv`) shares the 42-column schema.
+- Confirmed HYSETS attributes contain 12,162 rows across Caravan, HydroATLAS, and gauge metadata tables.
+- Confirmed the local HYSETS shapefile lacks a `.prj`, so CRS-dependent buffers cannot yet be computed.
+- Confirmed the three HYSETS attribute tables have no explicit regulation field.
+- R parse checks passed for both new audit scripts. Early failures involved unattached `data.table`, raw MD5 conversion, variable/unit recycling, and resume-mode handling. Each was corrected and logged; the verified 12,162-row coverage checkpoint is reused for the remaining audit.
+- Full inventory, attribute joins, shapefile checks, overlap counts, and external-source inventory completed; no event extraction or model fitting was performed.
+- The dashboard summary parser was corrected so the status summary is not concatenated with the research question.
 
-**Files changed:** See the latest entry in `RUN_SUMMARY.md` and `00_project-info/migration_manifest.csv`.
+**Files changed:** See the latest entry in `RUN_SUMMARY.md`.
 
 **Problems and warnings:**
 
-- No scientific analysis was rerun during migration.
-- Raw HYSETS files, licences, provenance, and a dependency lockfile remain absent or incomplete.
-- Legacy Step 2 and Step 7 sources used different event definitions. The canonical config now aligns both to Q30/90 days, but saved-output provenance still requires a rerun.
-- Step 6 recomputes earlier models rather than consuming Step 4/Step 5 outputs; saved Step 6 coverage remains incomplete.
-- The hybrid k-NN target-tau requirement remains a methodological blocker.
-- Figure provenance and visual quality checks remain incomplete; all figures are draft.
-- The WRR manuscript was rejected and is not ready for resubmission.
+- The source audit is not a revised cohort and does not establish event prevalence or transferable skill.
+- Dataset-specific licences remain unverified; the local BSD-3-Clause licence applies to code.
+- CRS, regulation metadata, streamflow-derived attribute provenance, external overlap, and reanalysis latency remain unresolved.
+- The historical 1,688-catchment matrix and active WRR manuscript/review files remain absent from the project tree.
 
 ## 7. Pending tasks
 
 | Priority | Task | Dependency / reason | Status |
 |---|---|---|---|
-| High | Reframe the manuscript hypothesis and claims around drought severity versus transition duration | Required by WRR reviews | Pending |
-| High | Rerun from the canonical Q30/90-day definition and run sensitivity analyses | Legacy sources differed and saved-output provenance is incomplete | Pending |
-| High | Define a leakage-free method for ungauged-basin Kendall's tau or remove target tau from HkNN | Required for valid ungauged application | Pending |
-| High | Redesign validation so eligibility and fitting are nested within spatial folds | Current screening limits generalizability | Pending |
-| High | Add probabilistic calibration, sharpness, and proper scores | Current metrics are primarily deterministic | Pending |
-| High | Demonstrate end-to-end prediction of observed transition timing or occurrence | Current study evaluates parameter prediction only | Pending |
-| High | Reconcile manuscript counts, GOF percentages, coverage values, and k-NN validation settings with saved outputs | Submitted numbers and methods are inconsistent | Pending |
-| Medium | Replace Step 6 recomputation with declared Step 4/Step 5 inputs | Required for one producer per result | Pending |
-| Medium | Create `renv.lock` from a clean, reviewed R environment | Required for exact dependency reproduction | Pending |
-| Medium | Trace and regenerate publication figures from named sources, then run F8 | Current sources/exports remain partly manual | Pending |
-| Low | Regenerate `index.html` whenever project records change | Dashboard must reflect current records | Complete |
-| High | Replay the logged OpenAlex queries in Scopus and Web of Science | Subscription login unavailable in this environment | Pending |
-| High | Approve the leakage-free issue-time design in `05_documents/prior_art_search.md` §8 | Replaces the rejected retrospective transition-duration target | Pending |
+| High | Complete the 12,162-file HYSETS coverage/schema/missingness audit and 24-file variable QC | Clean run and full-coverage assertions passed; outputs under `03_results/data-audit/` | Complete |
+| High | Review and approve the protocol package in `05_documents/protocol-review/` | Blocks implementation; use `review_checklist.md` | Pending |
+| High | Resolve the HYSETS shapefile CRS | `.prj` is absent; metric buffers/blocks are blocked | Pending |
+| High | Obtain dataset-specific licences and original source metadata | The local BSD licence applies to code, not necessarily data | Pending |
+| High | Acquire regulation/reservoir indicators or restrict the study domain | No explicit regulation field exists in the three local HYSETS attribute tables | Pending |
+| High | Audit HydroATLAS and other static attributes for streamflow-derived quantities | Runoff/baseflow signatures can leak target information | Pending |
+| High | Build the response-independent cohort and one-index-issue-per-episode table from local per-gauge files | Use all eligible catchments, including zero-flood episodes | Pending |
+| High | Implement discrete-time survival labels with complete 90-day follow-up and explicit `>90` category | Legacy missing-as-false and ordinal prewhitening logic are invalid for revised labels | Pending |
+| High | Freeze geographic/hydrologic blocks, buffers, rolling origins, causal donor cutoffs, and purge/embargo rules | Requires verified coverage and CRS | Pending |
+| High | Implement matched M0–M6 models with fold-local preprocessing/calibration and identical test cases | Needed to identify incremental dependence value | Pending |
+| High | Harmonize and de-duplicate non-HYSETS external cohorts | 642 minimum HYSETS/CAMELS overlaps found; only 30 CAMELS catchments remain after exact screening, so other external groups are needed | Pending |
+| High | Restore the active WRR manuscript, decision letter, and review report | Referenced historically but absent from the current working tree | Blocked |
+| Medium | Create `renv.lock` and one revised pipeline entry point after methods are approved | Legacy entry point only covers Stages 1–7 | Pending |
+| Medium | Regenerate publication figures/tables from revised saved predictions and pass F8 | Legacy figures remain submission-era drafts | Pending |
+| High | Refresh Scopus/WoS surgical searches and verify closest-competitor full texts before submission | Novelty must be checked against fast-moving 2026 literature | Pending |
 
 ## 8. Next action
 
-Approve the revised hypothesis and event definition in `05_documents/wrr_review_report.md` before rerunning any scientific stage.
+Review `05_documents/protocol-review/README.md` and `review_checklist.md`; approve or change the open decisions. Implementation starts only after the checklist is signed off.
 
 ## 9. Decisions and limitations
 
@@ -136,3 +129,10 @@ Approve the revised hypothesis and event definition in `05_documents/wrr_review_
 | 2026-11-30 | Use OpenAlex + Crossref for the prior-art search because Scopus and WoS require institutional login | Both subscription databases redirected to single sign-on; no session available in this environment | Query strings are logged in `03_results/prior-art/search_log.csv` and must be replayed in Scopus/WoS before any “first” claim |
 | 2026-11-30 | Reframe the contribution as leakage-free, issue-time prediction of D2F occurrence and timing with event-level validation | Prior art already covers D2F characterization, transition probability, copula regionalization, and DFAA prediction | Copulas and CARAVAN are no longer defensible novelty; see `05_documents/prior_art_search.md` |
 | 2026-11-30 | Treat the 152-basin set as an outcome-selected upper bound, not an ungauged result | Eligibility depends on observed D2F pairs and significant Kendall's tau | New cohort must be defined independently of the response |
+| 2026-11-30 | Use subscription-verified prior art to reframe the contribution around incremental forecast value and leakage inflation | D2F probability, antecedent predictors, copula early warning, and DFAA ML forecasting are already published | Primary objective and validation gates are in `05_documents/prior_art_scopus_wos_validation.md` |
+| 2026-11-30 | Consolidate the revised study in `05_documents/wrr_revision_design.md` with exactly three objectives | User requested crisp objectives, data requirements, and a solid WRR validation study | Protocol is proposed, not executed; approval and configuration freeze remain pending |
+| 2026-11-30 | Make nested spatial-block rolling-origin validation primary and require donor outcomes complete before the issue time | Spatial CV alone can use future donor labels and overstate issue-time skill | All revised fits must enforce causal donor histories, 90-day purge, and episode embargo |
+| 2026-11-30 | Define the primary endpoint as flood onset during or following forcing-defined drought | A literal drought-end-to-flood endpoint is unobserved at issue time and needs a second event time | Manuscript must not conflate conditional flood hazard with retrospective hydrological D2F duration |
+| 2026-11-30 | Use 30-day Brier and 90-day integrated Brier as co-primary metrics; treat CRPS as related secondary evidence | For fully observed event times CRPS and integrated Brier are algebraically related | Avoid presenting them as independent confirmation; use simultaneous paired uncertainty for the two Brier endpoints |
+| 2026-11-30 | Separate target-response, temporal, spatial-validation, and outcome-selection optimism | The observed-target-tau model difference alone confounds leakage with estimator noise/shrinkage and architecture | Run matched ablations and do not label M7 a guaranteed upper bound |
+| 2026-11-30 | Use `D:/Datasets/Caravan_2025/` as the primary local source for revised data preparation | User identified the source tree; it contains 12,162 HYSETS files with streamflow and forcing plus attributes, boundaries, and external source groups | Replace reliance on the absent 1,688-catchment matrix; complete source audit, CRS/licence/regulation/provenance checks, and build a new response-independent cohort |

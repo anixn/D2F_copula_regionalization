@@ -1,0 +1,24 @@
+variable,unit
+date,date
+total_precipitation_sum,mm/d
+temperature_2m_max,degrees C
+temperature_2m_min,degrees C
+temperature_2m_mean,degrees C
+dewpoint_temperature_2m_max,degrees C
+dewpoint_temperature_2m_min,degrees C
+dewpoint_temperature_2m_mean,degrees C
+potential_evaporation_sum_ERA5_LAND,mm/d
+potential_evaporation_sum_FAO_PENMAN_MONTEITH,mm/d
+snow_depth_water_equivalent_max,mm
+snow_depth_water_equivalent_mean,mm
+snow_depth_water_equivalent_min,mm
+surface_net_solar_radiation_mean,W/m2
+surface_net_thermal_radiation_mean,W/m2
+surface_pressure_mean,kPa
+u_component_of_wind_10m_mean,m/s
+v_component_of_wind_10m_mean,m/s
+streamflow,mm/d
+volumetric_soil_water_layer_1_mean,m3/m3
+volumetric_soil_water_layer_2_mean,m3/m3
+volumetric_soil_water_layer_3_mean,m3/m3
+volumetric_soil_water_layer_4_mean,m3/m3

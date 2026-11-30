@@ -1,11 +1,18 @@
-# Web of Science exports
+# Web of Science prior-art exports
 
-Put Web of Science CSV exports here, one file per query, named
-`<n>_<category>.csv` where `<n>` is the query number in
-`05_documents/scopus_wos_playbook.md`.
+Institutional IP access was used on 2026-11-30 (Pandit Deendayal Petroleum
+University). Eighteen broad queries and five surgical novelty queries were run
+in Web of Science Core Collection advanced search.
 
-The exports are read by `02_scripts/19_merge_scopus_wos.py`.
+Raw XLS full-record exports contain third-party abstracts and are intentionally
+**not** committed. Audit-safe outputs are stored one level up:
 
-Use "Export → Tab-delimited file" or "CSV", with author, title, source, DOI,
-and abstract included. The merge script tolerates the usual column aliases
-(`DI`, `TI`, `PY`, `SO`, `AU`).
+- `subscription_search_log.csv` — broad query strings, counts, and result URLs
+- `subscription_surgical_queries.csv` — exact novelty-boundary tests
+- `subscription_records.csv` — de-duplicated bibliographic metadata
+- `subscription_core_records.csv` — broad relevance screen
+- `subscription_new_vs_openalex.csv` — records absent from the earlier OpenAlex set
+- `subscription_key_references.csv` and `subscription_additional_references.csv`
+
+Re-run `02_scripts/20_analyze_subscription_prior_art.py` only with a local raw
+export directory. Do not commit raw abstracts or licensed full-text content.

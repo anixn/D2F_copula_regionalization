@@ -107,7 +107,10 @@ def parse_key_value(text: str, key: str) -> str:
         text,
         flags=re.S,
     )
-    return clean_md(match.group(1)) if match else ""
+    if not match:
+        return ""
+    value = re.split(r"\n\s*- \*\*[^*]+:\*\*", match.group(1), maxsplit=1)[0]
+    return clean_md(value)
 
 
 def display_date(value: str) -> str:
@@ -188,7 +191,7 @@ def parse_project(root: Path) -> dict[str, Any]:
             "title": first_heading(readme_text) or first_heading(status_text) or root.name,
             "subtitle": parse_key_value(status_text, "Subtitle") or root.name,
             "question": parse_key_value(question_section, "Research question") or "Not recorded",
-            "summary": parse_key_value(question_section, "Summary") or "Not recorded",
+            "summary": parse_key_value(question_section, "Summary") or parse_key_value(question_section, "Project summary") or "Not recorded",
             "objectives": objectives,
             "status": overall_status,
             "current_stage": current_stage,

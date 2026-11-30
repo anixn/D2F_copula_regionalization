@@ -1,11 +1,349 @@
 # Run Summary
 
 **Project:** Copula-Based Regionalization of Drought-to-Flood Transitions  
-**Last updated:** 2026-11-30 09:05
+**Last updated:** 2026-11-30 17:19
 
 ## Entries
 
 <!-- Newest run first. Keep failed and partial runs. -->
+
+## 2026-11-30 17:19 — Protocol review package and Pele flowcharts
+
+**Commands:**
+
+```powershell
+python 02_scripts/23_build_pele_flowcharts.py
+python C:\Users\ankit.deshmukh\AppData\Local\Temp\opencode\check_d2f_protocol_package.py
+```
+
+**Result:** Completed.
+
+**Inputs / configuration:** Approved design content from `05_documents/wrr_revision_design.md`, measured audit results, and the Pele flowchart syntax documented at `pele.run`.
+
+**Outputs changed:**
+
+- Created `05_documents/protocol-review/README.md`, `00_plain_language_summary.md`, `wrr_study_protocol_v1.md`, and `review_checklist.md`.
+- Created `05_documents/protocol-review/flowcharts/` with seven diagrams, a combined document, and a folder README.
+- Added `02_scripts/23_build_pele_flowcharts.py` to regenerate the pages and URL-encoded playground links.
+- Updated `README.md`, `PROJECT_STATUS.md`, and this run summary.
+
+**Checks:**
+
+- Seven flowchart pages generated; every playground link decodes exactly to its diagram source.
+- All diagrams use an explicit direction and valid flowchart edges.
+- No quoted subgraph titles, no dotted-edge syntax, and no `<br/>` variants were used.
+- Markdown tables are consistent across the package.
+- Required protocol headings and referenced files exist.
+
+**Warnings / incomplete work:**
+
+- The package is a draft for review; no decision has been approved.
+- All seven diagrams were rendered in Pele and checked for expected labels; no console errors were reported.
+- No data preparation or model fitting was performed.
+
+**Next action:** Review `05_documents/protocol-review/README.md` and complete `review_checklist.md`.
+
+---
+
+## 2026-11-30 15:28 — Full-audit column-order and checksum-order repair
+
+**Command:** `Rscript 02_scripts/21_audit_caravan_sources.R --resume-scan`  
+**Result:** Failed because the coordinate-overlap CSV retained merge-key order; repaired, restarted, and completed successfully.
+
+**Inputs / configuration:** Verified 12,162-row checkpoint and local source tree.
+
+**Outputs changed:**
+
+- Explicitly reordered coordinate-overlap columns after the merge.
+- Added source-fingerprint verification on resume, with checksum calculation before manifest writing.
+- Added console flushing around long checksum and shapefile operations.
+- Added combined attribute-column and remaining-CAMELS summary metrics.
+
+**Checks:** R parse and full-audit validation passed. All 12,162 source fingerprints match the checkpoint. Coordinate-overlap columns are correct, combined attributes equal 216, and 30 CAMELS catchments remain after exact screening.
+
+**Warnings / incomplete work:** CRS, dataset licences, regulation metadata, and streamflow-derived attribute provenance remain unresolved. No scientific model or source data were modified.
+
+**Next action:** Resolve CRS/licence/regulation metadata, then implement the approved response-independent issue-time preparation.
+
+---
+
+## 2026-11-30 15:20 — Completed HYSETS source, boundary, and overlap audit
+
+**Commands:**
+
+```powershell
+Rscript 02_scripts/21_audit_caravan_sources.R --resume-scan
+python C:\Users\ankit.deshmukh\AppData\Local\Temp\opencode\check_d2f_source_audit.py
+```
+
+**Result:** Completed for the full source inventory, downstream audits, and focused variable QC; corrected summary regeneration also completed.
+
+**Inputs / configuration:** Verified 12,162-row coverage checkpoint and local Caravan/HYSETS source tree.
+
+**Outputs changed:**
+
+- Wrote full audit tables for schemas, attributes, shapefile, HYSETS–CAMELS overlap, runoff-derived candidates, external sources, provenance, and summary metrics.
+- Corrected coordinate-overlap column ordering and added combined attribute-column and remaining-CAMELS counts.
+- Updated the README, local data assessment, and project status.
+
+**Checks and key results:**
+
+- 12,162 HYSETS files; 72,619,086,033 bytes; one schema; 41 unique non-date variables.
+- Three attribute tables each have 12,162 rows: 15 Caravan columns, 197 HydroATLAS columns, and 6 metadata columns; 216 unique columns including `gauge_id`.
+- Shapefile: 12,162 valid, non-empty polygons; all IDs match time series; no `.prj`/CRS.
+- HYSETS–CAMELS overlap: 641 station numbers plus one additional exact coordinate match; minimum union 642.
+- CAMELS has 671 files. The one coordinate match is the same catchment as an ID match (`02430615`), so 30 remain after exact ID/coordinate screening.
+- External file counts: CAMELS-AUS 221, CAMELS-BR 870, CAMELS-CL 505, CAMELS-GB 671, LAMAH 859.
+- No explicit regulation attribute; one runoff-derived candidate (`run_mm_syr`) flagged.
+- Automated checkpoint validation passed for all coverage rows, units, and sampled physical ranges.
+
+**Warnings / incomplete work:**
+
+- Exact ID/coordinate checks are minimum overlap screening, not proof of external independence.
+- CRS, dataset licences, regulation metadata, and streamflow-derived attribute provenance remain unresolved.
+- No revised cohort, event labels, models, or validation scores have been produced.
+
+**Next action:** Resolve CRS and regulation/licence metadata, then implement the approved response-independent issue-time preparation and nested spatial-block rolling-origin splits.
+
+---
+
+## 2026-11-30 14:38 — Variable-QC final validation repair
+
+**Command:** `Rscript 02_scripts/22_check_caravan_variables.R`  
+**Result:** Failed after writing outputs because the final validation block contained an extra parenthesis; repaired and restarted.
+
+**Inputs / configuration:** Local HYSETS source files, the 24-file sample, and the 12,162-file coverage table.
+
+**Outputs changed:**
+
+- Rewrote the final validation block as a single logical `validation_passed` check followed by `stopifnot`.
+- Preserved and rewrote the corrected 23-row unit dictionary and 42-column record-coverage outputs.
+
+**Checks:** R parse check passed; automated checkpoint validation previously passed for all 12,162 coverage rows, units, and sampled physical ranges.
+
+**Warnings / incomplete work:** The failed process had already written the corrected outputs, but its nonzero exit required a clean rerun. Results of that rerun remain pending.
+
+**Next action:** Confirm the clean variable-QC exit and review the remaining full-audit outputs.
+
+---
+
+## 2026-11-30 14:32 — Resume-mode repair for the source audit
+
+**Command:** `Rscript 02_scripts/21_audit_caravan_sources.R --resume-scan`  
+**Result:** Failed in resume mode because a checkpoint data.table was passed to `rbindlist`; corrected and restarted from the verified checkpoint.
+
+**Inputs / configuration:** `03_results/data-audit/hysets_timeseries_files.csv` with 12,162 verified rows and the local Caravan source tree.
+
+**Outputs changed:**
+
+- Added `--resume-scan` support that validates checkpoint IDs against the source directory and reconstructs schemas from the checkpoint.
+- Prevented `rbindlist` from being called when `series_inventory` is already a data.table.
+- Replaced the fragile coordinate-overlap join with an explicit `merge`.
+- Restarted only the downstream attribute, shapefile, overlap, and external-source audits.
+
+**Checks:** R parse check passed. The 12,162-row coverage checkpoint remains intact and previously validated.
+
+**Warnings / incomplete work:** Downstream audit results remain pending. No source data or scientific models were modified.
+
+**Next action:** Review the completed downstream audit outputs, then resolve CRS/licence/regulation metadata and implement the approved issue-time preparation.
+
+---
+
+## 2026-11-30 14:25 — HYSETS coverage checkpoint and variable-QC repair
+
+**Commands:**
+
+```powershell
+Rscript 02_scripts/22_check_caravan_variables.R
+Rscript -e "library(data.table); x <- fread('03_results/data-audit/hysets_timeseries_files.csv'); ..."
+```
+
+**Result:** Completed for the 12,162-file coverage checkpoint; focused QC was repaired and rerun.
+
+**Inputs / configuration:** Local HYSETS source files and the two audit scripts.
+
+**Outputs changed:**
+
+- Corrected the variable/unit vector recycling defect in `22_check_caravan_variables.R`.
+- Corrected the lightweight CSV header column count to include the date column.
+- Added unit-table and full-coverage assertions.
+- Wrote the 12,162-row coverage checkpoint and compact checksum manifest.
+- Updated the README, local data assessment, and status with measured coverage results.
+
+**Checks and key results:**
+
+- All 12,162 files share one 42-column schema, 26,662 rows, no duplicate dates, and no missing calendar days.
+- Forcing spans 1951-01-01 to 2023-12-30; no negative streamflow values were found.
+- 1,757 catchments have complete 1981–2016 streamflow and core forcing; 2,430 have at least 90% streamflow completeness; 3,188 have no 1981–2016 streamflow.
+- 97 otherwise complete 1981–2016 records have a maximum streamflow gap longer than 30 days elsewhere in the record.
+- The 24-file sample has no negative precipitation, negative SWE, or soil-moisture values outside 0–1.
+- Automated checkpoint validation passed for all 12,162 coverage records, the 23-row unit dictionary, and the 24 sampled files.
+
+**Warnings / incomplete work:**
+
+- The full audit still needs to finish attribute, shapefile, overlap, and external-source summaries.
+- Coverage counts are not the final response-independent cohort; CRS, regulation, licences, and attribute provenance remain open.
+- The source audit scripts initially had runtime/validation defects; these were repaired and recorded rather than hidden.
+
+**Next action:** Review the completed full-audit outputs, then resolve CRS/licence/regulation metadata and implement the approved issue-time preparation.
+
+---
+
+## 2026-11-30 14:05 — Source-audit hash conversion repair and restart
+
+**Command:** `Rscript 02_scripts/21_audit_caravan_sources.R`  
+**Result:** Failed after completing the 12,162-file coverage scan; repaired and restarted.
+
+**Inputs / configuration:** Local `D:/Datasets/Caravan_2025/` source tree and `02_scripts/21_audit_caravan_sources.R`.
+
+**Outputs changed:**
+
+- Corrected schema-hash conversion by formatting raw `openssl::md5()` bytes as a 32-character hexadecimal string.
+- Added checkpoint outputs for the per-file coverage inventory and checksum manifest before downstream audits.
+- Added a schema-mismatch count to the audit summary.
+- Restarted the full source audit and the focused variable QC as separate background jobs.
+
+**Checks:** R parse and schema-hash conversion tests passed. No source files were modified.
+
+**Warnings / incomplete work:** The failed process did not write its final audit tables because output writing occurred after schema hashing. The restarted run will regenerate them; results remain pending.
+
+**Next action:** Review the completed audit outputs, then resolve CRS/licence/regulation metadata and build the response-independent issue-time dataset.
+
+---
+
+## 2026-11-30 13:58 — Local Caravan/HYSETS source inspection and read-only audit
+
+**Commands:**
+
+```powershell
+Rscript 02_scripts/21_audit_caravan_sources.R
+Rscript 02_scripts/22_check_caravan_variables.R
+Rscript -e "invisible(parse('02_scripts/21_audit_caravan_sources.R')); invisible(parse('02_scripts/22_check_caravan_variables.R')); cat('Both audit scripts parse successfully.\n')"
+python C:\Users\ankit.deshmukh\AppData\Local\Temp\opencode\validate_d2f_revision_docs.py
+```
+
+**Result:** Partly completed. The source inventory is confirmed and the full read-only audit is running; no revised cohort or scientific model has been produced.
+
+**Inputs / configuration:**
+
+- User-identified source root: `D:/Datasets/Caravan_2025/`.
+- HYSETS time series, attributes, shapefile, Caravan code/metadata, and non-HYSETS CAMELS/CAMELS-AUS/CAMELS-BR/CAMELS-CL/CAMELS-GB/LAMAH folders.
+- R 4.5.1 with data.table 1.18.6.1, sf 1.0.21, jsonlite 2.0.0, and openssl available.
+
+**Outputs changed:**
+
+- Added `02_scripts/21_audit_caravan_sources.R` for full inventory, coverage, schema, attributes, shapefile, overlap, and external-source checks.
+- Added `02_scripts/22_check_caravan_variables.R` for systematic variable QC and record coverage.
+- Added `03_results/data-audit/README.md` and `05_documents/local_data_assessment.md`.
+- Updated `README.md`, `PROJECT_STATUS.md`, `05_documents/wrr_revision_design.md`, and this run summary.
+- Corrected the dashboard status-summary parser so it does not concatenate the project summary with the research question.
+
+**Checks and key results:**
+
+- Confirmed 12,162 HYSETS daily CSV files and 42 columns per file.
+- Confirmed each file contains observed streamflow plus precipitation, temperature, two PET products, SWE, radiation, pressure, wind, dewpoint, and four ERA5-Land soil-moisture layers.
+- Confirmed three HYSETS attribute tables with 12,162 rows each.
+- Confirmed the local HYSETS shapefile lacks a `.prj`; metric buffers cannot be computed until CRS is resolved.
+- Confirmed no explicit regulation field exists in the three local HYSETS attribute tables.
+- R parse checks passed for both audit scripts. The first audit attempt failed because `data.table` was checked but not attached; `library(data.table)` was added and the audit restarted.
+- Revision-document checks passed: exactly three objectives, required protocol sections present, and consistent Markdown tables.
+
+**Warnings / incomplete work:**
+
+- Full per-file coverage/missingness and variable QC results are pending completion of the background audit.
+- Dataset-specific licences remain unverified; the local BSD-3-Clause licence applies to code.
+- Streamflow-derived static attributes, external HYSETS/CAMELS overlap, reanalysis latency, and regulation metadata require resolution.
+- No event extraction, cohort selection, nested validation, model fitting, or scientific scoring was performed.
+
+**Next action:** Complete the source audit, resolve CRS and regulation/licence metadata, then implement the approved response-independent issue-time dataset and nested spatial-block rolling-origin preparation.
+
+---
+
+## 2026-11-30 13:17 — Consolidated WRR novelty, three objectives, data contract, and validation protocol
+
+**Commands:**
+
+```powershell
+python C:\Users\ankit.deshmukh\AppData\Local\Temp\opencode\validate_d2f_revision_docs.py
+```
+
+**Result:** Completed for design documentation; no scientific analysis executed.
+
+**Inputs / configuration:**
+
+- `README.md`, `PROJECT_STATUS.md`, `RUN_SUMMARY.md`, and `FIGURES.md`.
+- `05_documents/prior_art_search.md`, `prior_art_scopus_wos_validation.md`, and `03_results/prior-art/subscription_*` evidence.
+- `02_scripts/00_config.R`, `02_diagnose_d2f.Rmd`, the Stage 5/6 k-NN notebooks, `01_prepare_streamflow.Rmd`, and `run_all.R`.
+- Read-only design stress test covering estimand, issue-time causality, censoring, validation, leakage attribution, scoring, and terminology.
+
+**Outputs changed:**
+
+- Created `05_documents/wrr_revision_design.md` with exactly three objectives, manuscript-ready novelty wording, prediction estimand, data requirements, model ladder, nested validation, metrics, leakage audit, acceptance gates, and WRR evidence package.
+- Updated `05_documents/prior_art_scopus_wos_validation.md` and `prior_art_search.md` to defer to the consolidated design and remove superseded provisional choices.
+- Updated `README.md`, `PROJECT_STATUS.md`, and this run summary.
+- Regenerated `index.html` after the documentation/status update.
+
+**Checks and key results:**
+
+- Automated documentation check passed: exactly three objective headings, all nine required protocol sections present, and all Markdown tables have consistent cell counts.
+- Confirmed the legacy flood setting is the 40th percentile of annual maxima with a 90-day window, not a Q90 flood threshold.
+- Confirmed the legacy k-NN can use held-out target tau and that the legacy event extractor treats missing flow as non-event and aligns prewhitened event rows by ordinal position.
+- Confirmed the documented `01_data/` directory, active WRR manuscript, and WRR review/decision documents are absent from the current working tree.
+- The revised protocol fixes a proposed 30-day Brier plus 90-day integrated Brier co-primary design, treats CRPS as related secondary evidence, and requires spatial-block rolling-origin validation with donor outcomes complete before the issue time.
+
+**Warnings / incomplete work:**
+
+- The design is proposed, not approved, configured, or executed. No revised data, folds, predictions, scores, figures, or external validation were produced.
+- The recommended drought trigger, issue rule, severity window, numerical calibration margins, spatial blocks/buffers, rolling origins, and external degradation allowance must be approved and frozen before fitting.
+- Historical 1,688/152-catchment values remain legacy diagnostics and are not evidence for the revised estimand.
+
+**Next action:** Locate and verify the external/processed HYSETS inputs, then encode the approved estimand, trigger, one-index-issue rule, cohort criteria, causal donor cutoffs, and nested spatial-block rolling-origin plan in configuration before any scientific rerun.
+
+---
+
+## 2026-11-30 10:45 — Scopus/WoS subscription prior art and validation redesign
+
+**Commands:**
+
+```powershell
+python 02_scripts/20_analyze_subscription_prior_art.py --raw-dir <local-export-folder>
+```
+
+Subscription searches were executed through the in-app browser using institutional IP access. Scopus was available directly; Web of Science identified Pandit Deendayal Petroleum University.
+
+**Result:** Completed
+
+**Inputs / configuration:**
+
+- 18 broad title/abstract/topic queries, 2000–2026.
+- Scopus relevance top 200 plus citation top 100; WoS all records for each retained query.
+- Five surgical queries testing D2F + ungauged, regionalization, copula, prediction + validation/scoring, and attributes/leakage/spatial validation.
+- Raw subscription exports were processed locally; abstracts and licensed full-record exports were not committed.
+
+**Outputs changed:**
+
+- `05_documents/prior_art_scopus_wos_validation.md` with subscription evidence, closest-prior-art differentiation, revised objective, hypotheses, and validation gates.
+- `03_results/prior-art/subscription_search_log.csv`, `subscription_surgical_queries.csv`, `subscription_records.csv`, `subscription_core_records.csv`, `subscription_new_vs_openalex.csv`, `subscription_key_references.csv`, and `subscription_additional_references.csv`.
+- `02_scripts/20_analyze_subscription_prior_art.py`.
+- Updated `05_documents/prior_art_search.md`, `05_documents/scopus_wos_query_playbook.md`, `README.md`, `PROJECT_STATUS.md`, and export-folder READMEs.
+
+**Checks and key results:**
+
+- Scopus exported rows: 1,548; WoS exported rows: 775; unique records: 882; broad core screen: 200.
+- 636 subscription records were absent from the earlier OpenAlex set; 75 core records were absent.
+- Surgical result: D2F + ungauged returned 0 in both databases; D2F + regionalization returned 2 in Scopus and 0 in WoS; D2F + copula returned 12 in both.
+- Closest new constraints include Ding et al. (2026), Gu et al. (2026), Yu et al. (2026), Wang et al. (2026, Scientific Reports), Jin et al. (2022), Brunner et al. (2025), and Lugtmeijer et al. (2026 preprint).
+- The current Q30/90-day configuration was verified: Q30 drought threshold, flood threshold at the 40th percentile of annual maxima, and a 90-day window — not a Q90 flood threshold.
+
+**Warnings / incomplete work:**
+
+- No CNKI, Google Scholar, or separate Scopus preprint search was performed.
+- Some Elsevier full texts were CAPTCHA-gated; detailed validation claims require full-text confirmation before submission.
+- No scientific model was refitted; the revised issue-time cohort and nested validation remain to be implemented.
+
+**Next action:** Approve the objective and validation gates in `05_documents/prior_art_scopus_wos_validation.md`, then build the response-independent issue-time dataset.
+
+---
 
 ## 2026-11-30 09:05 — Prior-art search and novelty assessment
 
